@@ -27,6 +27,7 @@
     --pol-pos:#FF6622;          /* Sunset Orange */
     --pol-punchout:#00D2D3;     /* Electric Teal */
     --pol-multibrand:#1B5BE4;   /* Cobalt Blue */
+    --pol-ucpmuse:#B55CFF;      /* Electric Violet (UCP + Muse) */
     --fs-block:14.5px;            /* one font size for every module block */
     --font-display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
     --font-body:'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
@@ -622,6 +623,9 @@
       <div class="policy-toggle" id="polToggle-marketplacein" data-policy="marketplacein" style="--pc:var(--pol-multibrand)">
         <span class="dot"></span><span data-i18n="polSlot5">Marketplace In</span>
       </div>
+      <div class="policy-toggle" id="polToggle-ucpmuse" data-policy="ucpmuse" style="--pc:var(--pol-ucpmuse)">
+        <span class="dot"></span><span data-i18n="polUcpMuse">Google UCP / Meta Muse</span>
+      </div>
     </div>
     <span class="vtex-logo">VTEX</span>
   </div>
@@ -709,11 +713,7 @@
               <div class="icon-wrap"><svg><use href="#i-store"/></svg></div>
               <div class="label"><div class="name" data-i18n="salesApp">Sales App</div></div>
             </div>
-            <div class="glass rail-tile is-addon has-popup" style="--i:3" id="satUcp" data-node="google-ucp" data-popup="addon">
-              <div class="icon-wrap"><svg><use href="#i-plug"/></svg></div>
-              <div class="label"><div class="name" data-i18n="googleUcp">Google UCP</div></div>
-            </div>
-            <div class="glass rail-tile is-addon has-popup" style="--i:4" id="satShield" data-node="vtex-shield" data-popup="addon">
+            <div class="glass rail-tile is-addon has-popup" style="--i:3" id="satShield" data-node="vtex-shield" data-popup="addon">
               <div class="icon-wrap"><svg><use href="#i-shield"/></svg></div>
               <div class="label"><div class="name" data-i18n="vtexShield">VTEX Shield</div></div>
             </div>
@@ -822,9 +822,8 @@
       polPos: 'POS (In-store)',
       polSlot4: 'PunchOut',
       polSlot5: 'Marketplace In',
+      polUcpMuse: 'Google UCP / Meta Muse',
       salesApp: 'Sales App',
-      googleUcp: 'Google UCP',
-      googleUcpSub: 'U.S.',
       paidAddons: 'Add-ons',
       digitalCommerce: 'Digital Commerce',
       catalog: 'Catalog',
@@ -889,7 +888,6 @@
       resetTitle: 'Reset diagram',
       videoPlaceholder: 'Demo video coming soon',
       'desc:vtex-data-pipeline': 'Streams your orders, inventory and pricing data straight to your data warehouse. Gives your teams full analytics access without custom integrations.',
-      'desc:google-ucp': 'Lets shoppers discover and check out directly in Gemini and Google AI Mode, with native cart sync. Opens a new sales channel in the U.S.',
       'desc:vtex-returns': 'Manage returns and exchanges end to end, integrated with VTEX order management.',
       'desc:vtex-shield': 'Extra security layers for your store: Security Monitor, WAF, custom SSL and mTLS. Keeps the platform resilient and compliant.'
     },
@@ -914,9 +912,8 @@
       polPos: 'Loja física',
       polSlot4: 'WhatsApp',
       polSlot5: 'Mercado Livre',
+      polUcpMuse: 'Google UCP / Meta Muse',
       salesApp: 'Sales App',
-      googleUcp: 'Google UCP',
-      googleUcpSub: 'EUA',
       paidAddons: 'Add-ons',
       digitalCommerce: 'Comércio Digital',
       catalog: 'Catálogo',
@@ -981,7 +978,6 @@
       resetTitle: 'Redefinir diagrama',
       videoPlaceholder: 'Vídeo de demonstração em breve',
       'desc:vtex-data-pipeline': 'Envia seus dados de pedidos, estoque e preços direto para o seu data warehouse. Dá acesso completo a analytics sem integrações sob medida.',
-      'desc:google-ucp': 'Permite descobrir e finalizar a compra direto no Gemini e no Google AI Mode, com sincronização nativa do carrinho. Abre um novo canal de vendas nos EUA.',
       'desc:vtex-returns': 'Gerencie devoluções e trocas de ponta a ponta, integrado à gestão de pedidos da VTEX.',
       'desc:vtex-shield': 'Camadas extras de segurança para a sua loja: Security Monitor, WAF, SSL personalizado e mTLS. Mantém a plataforma resiliente e em conformidade.'
     }
@@ -1323,9 +1319,13 @@
       color: 'var(--pol-multibrand)',
       nodes: DIGITAL_COMMERCE_CORE.concat(['headless-cms','vtex-discovery','storefront','seller-management','offer-quality-management','marketplace-network','order-allocation']),
       nodesPt: ['catalog','pricing','promotions','channel-management','inventory-management','order-allocation','marketplace-network']
+    },
+    ucpmuse: {
+      color: 'var(--pol-ucpmuse)',
+      nodes: ['catalog','pricing','promotions','channel-management','logistics','marketplace-network']
     }
   };
-  var POLICY_ORDER = ['b2c','b2b','pos','punchout','marketplacein'];
+  var POLICY_ORDER = ['b2c','b2b','pos','punchout','marketplacein','ucpmuse'];
   var activePolicies = {};
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
